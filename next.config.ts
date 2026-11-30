@@ -34,6 +34,38 @@ const entetes = [
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
 ];
 
+/**
+ * Régie vidéo « KCC Pika Pende Studio » (public/studio/index.html) : un seul fichier
+ * qui tourne entièrement dans le navigateur. Il lui faut la caméra, le micro, le
+ * partage d'écran, un Worker « blob: » (rythme des images) et un cadre « srcdoc »
+ * pour le prompteur. Rien n'est envoyé au serveur.
+ */
+const cspStudio = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob: mediastream:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'self' about:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+const entetesStudio = [
+  { key: "Content-Security-Policy", value: cspStudio },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), display-capture=(self), fullscreen=(self), geolocation=(), payment=()" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+  { key: "X-Robots-Tag", value: "noindex" },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Fichiers déposés : 4 Mo au plus (+ marge pour l'enveloppe du formulaire)
@@ -42,9 +74,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/actualites/numerique", destination: "/actualites", permanent: false }];
   },
+  // La régie vidéo s'ouvre à l'adresse courte /studio
+  async rewrites() {
+    return [{ source: "/studio", destination: "/studio/index.html" }];
+  },
   async headers() {
     return [
-      { source: "/((?!fichiers/).*)", headers: entetes },
+      { source: "/((?!fichiers/|studio).*)", headers: entetes },
+      { source: "/studio", headers: entetesStudio },
+      { source: "/studio/:chemin*", headers: entetesStudio },
       // Les fichiers téléchargés reçoivent leur propre politique (voir app/fichiers/[id]/route.ts)
       { source: "/fichiers/:id", headers: entetes.filter((e) => e.key !== "Content-Security-Policy") },
     ];
