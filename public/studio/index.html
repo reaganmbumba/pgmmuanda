@@ -20,10 +20,10 @@
 <style>
 /* ===================== 1. COULEURS ET BASE ===================== */
 :root{
-  --nuit:#0a1730;      /* bleu nuit profond */
-  --nuit2:#10224a;     /* bleu nuit des panneaux */
-  --nuit3:#183268;     /* bleu nuit des boutons */
-  --ligne:#25407a;     /* traits fins */
+  --nuit:#060d1f;      /* bleu nuit profond (fond) */
+  --nuit2:#0b1834;     /* bleu nuit des panneaux */
+  --nuit3:#15295a;     /* bleu nuit des boutons */
+  --ligne:#22396d;     /* traits fins */
   --or:#d4af37;        /* or */
   --or2:#f3d27a;       /* or clair */
   --txt:#eef2fa;
@@ -104,7 +104,7 @@ aside{background:var(--nuit2);border-right:1px solid var(--ligne);overflow:auto;
 .vide{color:var(--mut);font-size:12px;text-align:center;padding:14px;border:1px dashed var(--ligne);border-radius:10px}
 
 /* --- Moniteurs --- */
-#moniteurs{display:grid;grid-template-columns:1fr 128px 1fr;gap:10px;padding:10px 12px;align-items:center}
+#moniteurs{display:grid;grid-template-columns:1fr 118px 1fr;gap:10px;padding:10px 12px;align-items:center}
 .moniteur{min-width:0}
 .titreMon{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.1em;font-size:12px;margin-bottom:5px}
 .titreMon small{font-weight:400;letter-spacing:0;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -114,7 +114,7 @@ aside{background:var(--nuit2);border-right:1px solid var(--ligne);overflow:auto;
 .apercu canvas{outline:3px solid var(--vert)}
 .antenne canvas{outline:3px solid var(--rouge);cursor:zoom-in}
 #transitions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-#transitions .btn{padding:14px 6px;font-weight:800;letter-spacing:.08em;font-size:15px}
+#transitions .btn{padding:10px 6px;font-weight:800;letter-spacing:.08em;font-size:15px}
 #btnCoupe{background:#1d3a7a}
 .barre{height:6px;background:#081227;border-radius:3px;overflow:hidden}
 .barre div{height:100%;width:0;background:var(--or)}
@@ -162,6 +162,43 @@ dialog h2{font-family:Georgia,serif;color:var(--or2);margin-top:0}
 dialog li{margin:5px 0;line-height:1.45}
 kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1px 6px;font-size:12px}
 
+/* ===================== 4. ÉLÉMENTS « RÉGIE PRO » ===================== */
+#horloge{font-family:Consolas,"Courier New",monospace;font-size:20px;font-weight:700;color:var(--or2);
+  background:#030814;border:1px solid var(--ligne);border-radius:6px;padding:3px 10px;letter-spacing:.05em}
+.moniteur{background:#030814;border:1px solid var(--ligne);border-radius:10px;padding:6px}
+.titreMon{justify-content:space-between}
+.titreMon .gauche{display:flex;align-items:center;gap:8px;min-width:0}
+.titreMon .badge{font-size:10px;padding:2px 7px;border-radius:4px;letter-spacing:.1em}
+.apercu .badge{background:var(--vert);color:#032}
+.antenne .badge{background:var(--rouge);color:#fff}
+/* rangées de boutons ANTENNE / APERÇU (comme une vraie régie) */
+#bus{display:grid;grid-template-columns:86px 1fr;gap:5px 8px;padding:0 12px 8px;align-items:center}
+.busNom{font-size:11px;font-weight:800;letter-spacing:.12em;text-align:right}
+.busNom.pgm{color:#ff7b7b}.busNom.pvw{color:#6ee7a0}
+.busBoutons{display:flex;gap:5px;flex-wrap:wrap}
+.busBoutons button{min-width:74px;max-width:130px;height:38px;border-radius:6px;background:#101e40;border:1px solid var(--ligne);
+  font-size:11px;font-weight:700;line-height:1.1;padding:2px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.busBoutons button b{display:block;font-size:13px}
+#busPgm button.on{background:#c81e1e;border-color:#ff8080;color:#fff;box-shadow:0 0 12px rgba(239,68,68,.6)}
+#busPvw button.on{background:#15803d;border-color:#7ef0a8;color:#fff;box-shadow:0 0 12px rgba(34,197,94,.5)}
+/* transitions */
+#transitions select{padding:5px;font-size:12px;text-align:center}
+.tbarre{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mut);letter-spacing:.1em}
+#tbar{writing-mode:vertical-lr;direction:rtl;height:84px;width:28px}
+#btnNoir{background:#1a0d0d;border-color:#5b2323;font-weight:800;letter-spacing:.1em}
+#btnNoir.on{background:#000;border-color:var(--rouge);color:#ff7b7b;animation:clignote 1s infinite}
+/* scènes mémorisées */
+#grilleScenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.scene{background:#0c1b3b;border:1px solid var(--ligne);border-radius:10px;padding:8px}
+.scene .ligne{margin-top:6px}
+.scene .resume{font-size:11px;color:var(--mut);margin-top:4px;min-height:15px}
+.mixeur .vu{width:100%}
+.mixeur{grid-template-columns:1fr 140px 120px 80px}
+
+header .btn,.marque b{white-space:nowrap}
+#rangHab button{flex:1 1 0;min-width:0;padding:7px 2px}
+@media (max-width:1500px){ #btnPhoto span,#btnPleinEcran span,#btnFenetre span,#btnAide span{display:none} .vu-etiq{display:none} }
 @media (max-width:1100px){
   main{grid-template-columns:230px 1fr}
   #moniteurs{grid-template-columns:1fr 100px 1fr}
@@ -175,10 +212,12 @@ kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1
 <header>
   <img id="logoHaut" alt="Logo">
   <div class="marque"><b>KCC Pika Pende</b><span>Studio</span></div>
+  <div id="horloge" title="Heure de l'ordinateur">00:00:00</div>
   <div id="pastille"><i></i><span id="texteRec">PRÊT</span></div>
   <span class="vu-etiq">Son antenne</span>
   <div class="vu" title="Niveau du son qui part à l'antenne et dans l'enregistrement"><div id="vuMaster"></div></div>
   <button class="btn" id="btnRec">⏺ <span>Enregistrer</span></button>
+  <button class="btn" id="btnPhoto" title="Enregistrer une photo de l'antenne (PNG)">📷 <span>Photo</span></button>
   <button class="btn" id="btnPrompteur">📜 <span>Prompteur</span></button>
   <button class="btn" id="btnPleinEcran" title="Afficher l'antenne en plein écran (Échap pour sortir)">⛶ <span>Plein écran</span></button>
   <button class="btn" id="btnFenetre" title="Ouvrir l'antenne dans une fenêtre (2ᵉ écran, projecteur, logiciel de diffusion)">🖥 <span>Fenêtre antenne</span></button>
@@ -209,25 +248,39 @@ kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1
     <!-- ===================== MONITEURS ===================== -->
     <div id="moniteurs">
       <div class="moniteur apercu">
-        <div class="titreMon"><span class="pt"></span>APERÇU <small id="infoApercu"></small></div>
+        <div class="titreMon"><span class="gauche"><span class="badge">APERÇU</span><small id="infoApercu"></small></span></div>
         <canvas id="cvApercu" width="960" height="540"></canvas>
       </div>
       <div id="transitions">
         <button class="btn" id="btnCoupe" title="Raccourci : Espace">COUPE</button>
         <button class="btn or" id="btnFondu" title="Raccourci : Entrée">FONDU</button>
+        <select data-r="typeTrans" title="Type de transition du bouton doré">
+          <option value="fondu">Fondu</option><option value="glisser">Glisser</option>
+          <option value="volet">Volet</option><option value="zoom">Zoom</option><option value="noir">Par le noir</option>
+        </select>
         <div class="barre"><div id="progFondu"></div></div>
-        <label>Durée du fondu<br><span class="val" data-val="dureeFondu"></span> s</label>
-        <input type="range" data-r="dureeFondu" min="0.2" max="3" step="0.1">
+        <label><span class="val" data-val="dureeFondu"></span> s</label>
+        <input type="range" data-r="dureeFondu" min="0.2" max="3" step="0.1" title="Durée de la transition">
+        <div class="tbarre">MANETTE<input type="range" id="tbar" min="0" max="1" step="0.005" value="0" title="Glisser pour faire la transition à la main"></div>
+        <button class="btn" id="btnNoir" title="Fondu au noir de toute l'antenne (touche N)">NOIR</button>
       </div>
       <div class="moniteur antenne">
-        <div class="titreMon"><span class="pt"></span>ANTENNE <small id="infoAntenne"></small></div>
+        <div class="titreMon"><span class="gauche"><span class="badge">ANTENNE</span><small id="infoAntenne"></small></span><small id="fps"></small></div>
         <canvas id="cvAntenne" width="1920" height="1080" title="Double-clic : plein écran"></canvas>
       </div>
+    </div>
+
+    <!-- ===================== RANGÉES ANTENNE / APERÇU ===================== -->
+    <div id="bus">
+      <span class="busNom pgm">ANTENNE</span><div class="busBoutons" id="busPgm"></div>
+      <span class="busNom pvw">APERÇU</span><div class="busBoutons" id="busPvw"></div>
     </div>
 
     <!-- ===================== HABILLAGE : boutons ON/OFF ===================== -->
     <div id="rangHab">
       <button data-hab="logo">Logo</button>
+      <button data-hab="direct">● EN DIRECT</button>
+      <button data-hab="horloge">Horloge</button>
       <button data-hab="bandeau">Bandeau nom</button>
       <button data-hab="defilant">Texte défilant</button>
       <button data-hab="paroles">Paroles</button>
@@ -240,7 +293,8 @@ kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1
 
     <!-- ===================== ONGLETS ===================== -->
     <nav id="onglets">
-      <button data-onglet="grille" class="actif">Écran partagé</button>
+      <button data-onglet="scenes" class="actif">Scènes</button>
+      <button data-onglet="grille">Écran partagé · Image dans l'image</button>
       <button data-onglet="looks">Looks</button>
       <button data-onglet="habillage">Logo · Bandeau · Défilant</button>
       <button data-onglet="paroles">Paroles</button>
@@ -255,12 +309,34 @@ kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1
 
     <div id="panneaux">
       <!-- ---------- Écran partagé ---------- -->
-      <div class="panneau actif" data-panneau="grille">
+      <div class="panneau actif" data-panneau="scenes">
+        <p class="aide-texte">Préparez vos plans à l'avance : composez l'APERÇU (source, grille, look…), puis « Garder l'aperçu ici ». Pendant le direct, un clic sur « Mettre dans l'aperçu » le rappelle. Raccourcis : <kbd>F1</kbd> à <kbd>F8</kbd>. Les scènes retiennent la position des sources dans la liste (1, 2, 3…).</p>
+        <div id="grilleScenes"></div>
+      </div>
+
+      <div class="panneau" data-panneau="grille">
         <p class="aide-texte">Choisissez le nombre de caméras, puis la source de chaque case. Cliquez ensuite sur « Mettre la grille dans l'aperçu », puis COUPE ou FONDU. Pour revenir à une seule caméra, cliquez simplement sur une source à gauche.</p>
         <div class="choixN" id="choixN"></div>
         <div id="cellulesGrille"></div>
         <label class="case" style="margin-top:10px"><input type="checkbox" data-r="grilleRemplir"> Remplir tout l'écran (les images sont un peu recadrées)</label>
         <button class="btn or" id="btnGrilleApercu" style="margin-top:10px">▦ Mettre la grille dans l'aperçu</button>
+        <div class="bloc" style="margin-top:14px">
+          <h4 style="margin-top:0">Image dans l'image (une petite caméra dans un coin)</h4>
+          <div class="cols">
+            <div><label>Grande image</label><select id="selPipGrand"></select></div>
+            <div><label>Petite image</label><select id="selPipPetit"></select></div>
+            <div>
+              <label>Coin de la petite image</label>
+              <select data-r="pipCoin">
+                <option value="bd">En bas à droite</option><option value="bg">En bas à gauche</option>
+                <option value="hd">En haut à droite</option><option value="hg">En haut à gauche</option>
+              </select>
+              <label>Taille : <span class="val" data-val="pipTaille"></span> %</label>
+              <input type="range" data-r="pipTaille" min="15" max="50" step="1">
+            </div>
+          </div>
+          <button class="btn or" id="btnPipApercu" style="margin-top:10px">⧉ Mettre l'image dans l'image dans l'aperçu</button>
+        </div>
       </div>
 
       <!-- ---------- Looks ---------- -->
@@ -330,6 +406,7 @@ kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1
           </div>
         </div>
         <label class="case"><input type="checkbox" data-r="habillageApercu"> Voir aussi l'habillage dans l'APERÇU</label>
+        <label class="case"><input type="checkbox" data-r="reperes"> Repères de cadrage dans l'APERÇU (zones de sécurité, tiers)</label>
       </div>
 
       <!-- ---------- Paroles ---------- -->
@@ -504,14 +581,16 @@ kbd{background:#081227;border:1px solid var(--ligne);border-radius:4px;padding:1
   <ol>
     <li><b>Ajoutez vos sources</b> à gauche : caméra, partage d'écran, images ou vidéos. La première fois, cliquez sur « Autoriser » quand le navigateur demande la caméra et le micro.</li>
     <li><b>Cliquez sur une source</b> : elle va dans l'APERÇU (cadre vert).</li>
-    <li><b>COUPE</b> (passage net) ou <b>FONDU</b> (passage doux) l'envoie à l'ANTENNE (cadre rouge). Ce qui était à l'antenne revient dans l'aperçu.</li>
+    <li><b>COUPE</b> (passage net) ou le <b>bouton doré</b> (fondu, glisser, volet, zoom ou par le noir) l'envoie à l'ANTENNE (cadre rouge). Ce qui était à l'antenne revient dans l'aperçu. La <b>manette</b> fait la transition à la main ; <b>NOIR</b> fait passer toute l'antenne au noir.</li>
+    <li>Les <b>rangées ANTENNE / APERÇU</b> sous les écrans : un clic en rangée rouge envoie la source tout de suite à l'antenne.</li>
+    <li>Onglet <b>Scènes</b> : préparez 8 plans à l'avance et rappelez-les avec <kbd>F1</kbd> à <kbd>F8</kbd>.</li>
     <li><b>Habillage</b> : les boutons dorés au milieu allument ou éteignent le logo, le bandeau, les paroles, l'offrande… Les textes se règlent dans les onglets.</li>
     <li><b>Son</b> : onglet « Son » pour choisir le micro et couper le son d'une caméra.</li>
     <li><b>Enregistrer</b> : bouton rouge en haut. Le fichier arrive dans « Téléchargements ».</li>
     <li><b>Diffuser en direct sur YouTube / Facebook</b> : ouvrez « Fenêtre antenne » et capturez cette fenêtre avec OBS ou StreamYard, ou projetez-la sur un 2ᵉ écran.</li>
   </ol>
   <h4>Raccourcis clavier</h4>
-  <p><kbd>Espace</kbd> COUPE &nbsp; <kbd>Entrée</kbd> FONDU &nbsp; <kbd>1</kbd> à <kbd>9</kbd> source dans l'aperçu &nbsp; <kbd>←</kbd> <kbd>→</kbd> ligne de paroles &nbsp; <kbd>L</kbd> logo &nbsp; <kbd>B</kbd> bandeau &nbsp; <kbd>P</kbd> paroles &nbsp; <kbd>V</kbd> verset</p>
+  <p><kbd>Espace</kbd> COUPE &nbsp; <kbd>Entrée</kbd> transition dorée &nbsp; <kbd>1</kbd> à <kbd>9</kbd> source dans l'aperçu &nbsp; <kbd>Maj</kbd>+<kbd>1</kbd> à <kbd>9</kbd> source directement à l'antenne &nbsp; <kbd>F1</kbd> à <kbd>F8</kbd> scènes mémorisées &nbsp; <kbd>N</kbd> fondu au noir &nbsp; <kbd>←</kbd> <kbd>→</kbd> ligne de paroles &nbsp; <kbd>L</kbd> logo &nbsp; <kbd>D</kbd> EN DIRECT &nbsp; <kbd>H</kbd> horloge &nbsp; <kbd>B</kbd> bandeau &nbsp; <kbd>P</kbd> paroles &nbsp; <kbd>V</kbd> verset</p>
   <p class="aide-texte">Les réglages sont gardés dans ce navigateur. Les caméras et fichiers doivent être ajoutés à nouveau à chaque ouverture.</p>
   <form method="dialog"><button class="btn or">J'ai compris</button></form>
 </dialog>
@@ -561,7 +640,9 @@ const DEFAUTS = {
   volMic: 1, micCoupe: false, micId: '', volMaster: 1, ecoute: false, sonSuit: true,
   promptTexte: 'Collez ici le texte que l’orateur doit lire.\n\nLe texte monte doucement. Appuyez sur Espace pour lancer ou arrêter.',
   promptVitesse: 60, promptTaille: 72, promptMiroir: false,
-  recDebit: '8'
+  recDebit: '8',
+  typeTrans: 'fondu', pipCoin: 'bd', pipTaille: 30, reperes: false,
+  scenes: []          // scènes mémorisées : { nom, type, pos:[positions des sources], look, n }
 };
 let R = Object.assign({}, DEFAUTS, lireReglages());
 function lireReglages(){ try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch(e){ return {}; } }
@@ -672,6 +753,7 @@ function brancherSon(s){
   if (!noeud) return;
   s.noeud = noeud; s.gain = AC.createGain(); s.gain.gain.value = 0;
   noeud.connect(s.gain); s.gain.connect(master);
+  s.analyseur = AC.createAnalyser(); s.analyseur.fftSize = 1024; noeud.connect(s.analyseur);   // vu-mètre de la source
   s.aDuSon = true; rendreMixeur();
 }
 /* à chaque image : le son de chaque source suit (ou non) l'antenne */
@@ -703,6 +785,11 @@ function majVuMetres(){
   vu.mic    = Math.max(niveau(anMic),    vu.mic * 0.9);
   $('#vuMaster').style.width = (vu.master * 100).toFixed(1) + '%';
   $('#vuMic').style.width    = (vu.mic * 100).toFixed(1) + '%';
+  sources.forEach(s => {
+    if (!s.analyseur || !s.barreVu) return;
+    s.niv = Math.max(niveau(s.analyseur) * (s.coupe ? 0.3 : 1), (s.niv || 0) * 0.9);
+    s.barreVu.style.width = (s.niv * 100).toFixed(1) + '%';
+  });
 }
 
 /* =====================================================================
@@ -859,7 +946,7 @@ function supprimerSource(s){
 /* met à jour toutes les listes qui dépendent des sources */
 function majListes(){
   sources.forEach((s, i) => s.carte.querySelector('.num').textContent = i + 1);
-  rendreGrille(); rendreMixeur(); rendreFondChroma(); majInfos();
+  rendreGrille(); rendreMixeur(); rendreFondChroma(); rendreBus(); rendrePip(); rendreScenes(); majInfos();
 }
 
 function rendreMixeur(){
@@ -873,7 +960,8 @@ function rendreMixeur(){
     r.oninput = () => { s.vol = Number(r.value); };
     const b = document.createElement('button'); b.className = 'btn petit' + (s.coupe ? ' coupe' : '');
     b.textContent = s.coupe ? '🔇 Coupé' : '🔊 Ouvert'; b.onclick = () => basculerSon(s);
-    l.append(n, r, b); m.appendChild(l);
+    const v = document.createElement('div'); v.className = 'vu'; const bar = document.createElement('div'); v.appendChild(bar); s.barreVu = bar;
+    l.append(n, r, v, b); m.appendChild(l);
   });
 }
 
@@ -903,23 +991,57 @@ function coupe(){
   const ancien = antenne; antenne = cloner(apercu); apercu = cloner(ancien);
   lancerVideos(antenne); majInfos();
 }
-function fondu(){
+/* transition automatique (type choisi : fondu, glisser, volet, zoom, par le noir) */
+function fondu(type){
   if (trans) return;
-  trans = { de: cloner(antenne), vers: cloner(apercu), t0: performance.now(), duree: R.dureeFondu * 1000 };
+  trans = { de: cloner(antenne), vers: cloner(apercu), t0: performance.now(), duree: R.dureeFondu * 1000,
+            type: type || R.typeTrans, manuel: false, p: 0 };
   lancerVideos(trans.vers);
 }
 function finirFondu(){
   antenne = trans.vers; apercu = trans.de; trans = null;
-  $('#progFondu').style.width = '0'; majInfos();
+  $('#progFondu').style.width = '0'; $('#tbar').value = 0; majInfos();
 }
 $('#btnCoupe').onclick = coupe;
-$('#btnFondu').onclick = fondu;
+$('#btnFondu').onclick = () => fondu();
+const NOMS_TRANS = { fondu: 'FONDU', glisser: 'GLISSER', volet: 'VOLET', zoom: 'ZOOM', noir: 'PAR LE NOIR' };
+function majBoutonTrans(){ $('#btnFondu').textContent = NOMS_TRANS[R.typeTrans] || 'FONDU'; }
+quandChange.typeTrans = majBoutonTrans;
+
+/* manette de transition (T-bar) : on fait la transition à la main */
+$('#tbar').addEventListener('input', e => {
+  const v = Number(e.target.value);
+  if (!trans && v > 0){
+    trans = { de: cloner(antenne), vers: cloner(apercu), t0: 0, duree: 1, type: R.typeTrans, manuel: true, p: v };
+    lancerVideos(trans.vers);
+  }
+  if (trans && trans.manuel){
+    trans.p = v;
+    if (v >= 1) finirFondu();
+    else if (v <= 0){ trans = null; $('#progFondu').style.width = '0'; }
+  }
+});
+
+/* fondu au noir de toute l'antenne (image + habillage) */
+let noirCible = 0, noirA = 0;
+function basculerNoir(){ noirCible = noirCible ? 0 : 1; $('#btnNoir').classList.toggle('on', !!noirCible); }
+$('#btnNoir').onclick = basculerNoir;
+
+/* coupe directe d'une source à l'antenne (rangée ANTENNE) */
+function coupeDirecte(id){
+  if (trans) finirFondu();
+  const s = trouver(id); if (!s) return;
+  apercu = cloner(antenne);
+  antenne = { type: 'seule', ids: [id], look: antenne.look };
+  lancerVideos(antenne); majInfos();
+}
 
 const NOMS_LOOK = { normal: 'Normal', iphone: 'iPhone', cinema: 'Cinéma', chroma: 'Fond vert' };
 function decrire(sc){
   const noms = sc.ids.map(id => trouver(id)).filter(Boolean).map(s => s.nom);
   if (!noms.length) return 'vide';
-  return (sc.type === 'grille' ? 'Grille ' + sc.ids.length + ' : ' : '') + noms.join(', ') + ' · ' + NOMS_LOOK[sc.look];
+  const debut = sc.type === 'grille' ? 'Grille ' + sc.ids.length + ' : ' : sc.type === 'pip' ? 'Image dans l’image : ' : '';
+  return debut + noms.join(' + ') + ' · ' + NOMS_LOOK[sc.look];
 }
 let cleTemoins = '';
 function majInfos(){
@@ -927,15 +1049,87 @@ function majInfos(){
   $('#infoAntenne').textContent = '— ' + decrire(antenne);
   $$('.look').forEach(b => b.classList.toggle('actif', b.dataset.look === apercu.look));
 }
-function majTemoins(){       // cadres vert / rouge sur les cartes
+function majTemoins(){       // cadres vert / rouge sur les cartes et les rangées
   const pgm = new Set(idsAntenne()), pvw = new Set(apercu.ids.filter(Boolean));
-  const cle = [...pgm].join() + '|' + [...pvw].join();
+  const cle = [...pgm].join() + '|' + [...pvw].join() + '|' + sources.length + '|' + apercu.type + antenne.type;
   if (cle === cleTemoins) return; cleTemoins = cle;
+  $$('#busPgm button').forEach(b => b.classList.toggle('on', b.dataset.id === 'noir' ? !antenne.ids.filter(Boolean).length : pgm.has(Number(b.dataset.id))));
+  $$('#busPvw button').forEach(b => b.classList.toggle('on', b.dataset.id === 'noir' ? !apercu.ids.filter(Boolean).length : pvw.has(Number(b.dataset.id))));
   sources.forEach(s => {
     s.carte.classList.toggle('pgm', pgm.has(s.id));
     s.carte.classList.toggle('pvw', !pgm.has(s.id) && pvw.has(s.id));
     s.carte.querySelector('.temoin').textContent = pgm.has(s.id) ? 'ANTENNE' : 'APERÇU';
   });
+}
+
+/* ---------- Rangées ANTENNE / APERÇU ---------- */
+function rendreBus(){
+  ['#busPgm', '#busPvw'].forEach(zone => {
+    const z = $(zone); z.innerHTML = '';
+    const ajout = (id, haut, bas, titre) => {
+      const b = document.createElement('button'); b.dataset.id = id; b.title = titre;
+      const g = document.createElement('b'); g.textContent = haut; b.append(g, document.createTextNode(bas));
+      b.onclick = () => {
+        if (zone === '#busPgm'){
+          if (id === 'noir'){ if (trans) finirFondu(); apercu = cloner(antenne); antenne = { type: 'seule', ids: [], look: antenne.look }; majInfos(); }
+          else coupeDirecte(id);
+        } else {
+          if (id === 'noir'){ apercu = { type: 'seule', ids: [], look: apercu.look }; majInfos(); }
+          else mettreEnApercu(id);
+        }
+      };
+      z.appendChild(b);
+    };
+    ajout('noir', 'MIRE', 'logo', 'Écran d’attente avec le logo');
+    sources.forEach((s, i) => ajout(s.id, String(i + 1), s.nom, s.nom));
+  });
+  cleTemoins = '';
+}
+
+/* ---------- Image dans l'image ---------- */
+function rendrePip(){
+  ['#selPipGrand', '#selPipPetit'].forEach((z, k) => {
+    const sel = $(z), v = sel.value;
+    remplirListe(sel, sources.map((s, i) => [String(s.id), (i + 1) + '. ' + s.nom]), v || (sources[k] ? String(sources[k].id) : ''));
+  });
+}
+$('#btnPipApercu').onclick = () => {
+  const a = Number($('#selPipGrand').value), b = Number($('#selPipPetit').value);
+  if (!trouver(a) || !trouver(b)){ toast('Ajoutez au moins deux sources.'); return; }
+  apercu = { type: 'pip', ids: [a, b], look: apercu.look }; majInfos();
+  toast('Image dans l’image dans l’aperçu. Appuyez sur COUPE ou FONDU.');
+};
+
+/* ---------- Scènes mémorisées (8 cases) ---------- */
+function resumeScene(sc){
+  if (!sc) return 'vide';
+  const t = sc.type === 'grille' ? 'Grille ' + sc.pos.length : sc.type === 'pip' ? 'Image dans l’image' : 'Une source';
+  return t + ' · sources ' + sc.pos.map(p => p == null ? '–' : p + 1).join(', ') + ' · ' + NOMS_LOOK[sc.look];
+}
+function rendreScenes(){
+  const z = $('#grilleScenes'); if (!z) return; z.innerHTML = '';
+  for (let i = 0; i < 8; i++){
+    const sc = R.scenes[i];
+    const d = document.createElement('div'); d.className = 'scene';
+    const nom = document.createElement('input'); nom.type = 'text'; nom.value = sc ? sc.nom : 'Scène ' + (i + 1);
+    nom.oninput = () => { if (R.scenes[i]){ R.scenes[i].nom = nom.value; sauver(); } };
+    const res = document.createElement('div'); res.className = 'resume'; res.textContent = 'F' + (i + 1) + ' · ' + resumeScene(sc);
+    const l = document.createElement('div'); l.className = 'ligne';
+    const bCharger = document.createElement('button'); bCharger.className = 'btn petit or'; bCharger.textContent = '▶ Mettre dans l’aperçu';
+    bCharger.disabled = !sc; bCharger.onclick = () => chargerScene(i);
+    const bGarder = document.createElement('button'); bGarder.className = 'btn petit'; bGarder.textContent = '⤓ Garder l’aperçu ici';
+    bGarder.onclick = () => {
+      const pos = apercu.ids.map(id => { const k = sources.findIndex(s => s.id === id); return k < 0 ? null : k; });
+      R.scenes[i] = { nom: nom.value, type: apercu.type, pos, look: apercu.look }; sauver(); rendreScenes();
+      toast('Aperçu gardé dans « ' + nom.value + ' ».');
+    };
+    l.append(bCharger, bGarder); d.append(nom, res, l); z.appendChild(d);
+  }
+}
+function chargerScene(i){
+  const sc = R.scenes[i]; if (!sc) return;
+  const ids = sc.pos.map(p => p == null || !sources[p] ? null : sources[p].id);
+  apercu = { type: sc.type, ids, look: sc.look }; majInfos();
 }
 
 /* ---------- Écran partagé (grille de 2 à 8) ---------- */
@@ -1090,6 +1284,16 @@ function dessinerScene(cx, sc, w, h, estApercu){
     const s = trouver(ids[0]);
     if (!s) dessinerMire(cx, w, h, estApercu);
     else dessinerCase(cx, s, 0, 0, w, h, sc.look, estApercu);
+  } else if (sc.type === 'pip'){
+    // grande image + petite image dans un coin, avec un cadre doré
+    const grand = trouver(ids[0]), petit = trouver(ids[1]);
+    if (grand) dessinerCase(cx, grand, 0, 0, w, h, sc.look, estApercu); else dessinerMire(cx, w, h, estApercu);
+    const pw = w * R.pipTaille / 100, ph = pw * 9 / 16, m = w * 0.03;
+    const px = R.pipCoin.endsWith('g') ? m : w - m - pw;
+    const py = R.pipCoin.startsWith('h') ? m : h - m - ph - (estApercu ? 0 : hauteurDefilant() * w / W);
+    cx.save(); cx.shadowColor = 'rgba(0,0,0,.6)'; cx.shadowBlur = w / 60; cx.fillStyle = '#000'; cx.fillRect(px, py, pw, ph); cx.restore();
+    dessinerCase(cx, petit, px, py, pw, ph, sc.look === 'chroma' ? 'normal' : sc.look, estApercu);
+    cx.strokeStyle = COUL.or; cx.lineWidth = Math.max(2, w / 480); cx.strokeRect(px, py, pw, ph);
   } else {
     const n = borne(ids.length, 2, 8), [c, l] = GRILLES[n];
     const g = Math.round(w * 0.006);
@@ -1124,7 +1328,7 @@ function dessinerScene(cx, sc, w, h, estApercu){
 /* =====================================================================
    7. HABILLAGE (dessiné par-dessus l'image, en coordonnées 1920×1080)
    ===================================================================== */
-const ON = { logo: R.logoActif, bandeau: false, defilant: false, paroles: false, verset: false,
+const ON = { logo: R.logoActif, direct: false, horloge: false, bandeau: false, defilant: false, paroles: false, verset: false,
              offrande: false, compte: false, debut: false, fin: false };
 const A  = {};  Object.keys(ON).forEach(k => A[k] = ON[k] ? 1 : 0);     // opacité animée de chaque élément
 const PLEIN = ['offrande', 'compte', 'debut', 'fin'];                     // éléments plein écran (un seul à la fois)
@@ -1352,6 +1556,33 @@ function dessinerVerset(cx){
   lignes.forEach((l, i) => cx.fillText(l, W / 2, y + 150 + i * 60));
   cx.restore();
 }
+/* badge « EN DIRECT » et horloge, en haut (du côté opposé au logo) */
+function dessinerDirectHorloge(cx, t, attenuation){
+  const aD = adoucir(A.direct) * attenuation, aH = adoucir(A.horloge) * attenuation;
+  if (aD <= 0 && aH <= 0) return;
+  const aGauche = !(R.logoCoin === 'hg' && A.logo > 0);
+  cx.save(); cx.textBaseline = 'middle';
+  let x = aGauche ? 50 : W - 50; const y = 50;
+  const poser = (largeur) => { const gx = aGauche ? x : x - largeur; x = aGauche ? x + largeur + 14 : x - largeur - 14; return gx; };
+  if (aD > 0){
+    cx.globalAlpha = aD; cx.font = `bold 30px ${F_TEXTE}`;
+    const tw = cx.measureText('EN DIRECT').width, lw = tw + 74, gx = poser(lw);
+    cx.fillStyle = '#d91e1e'; cx.beginPath(); cx.roundRect(gx, y, lw, 54, 8); cx.fill();
+    cx.fillStyle = '#fff'; cx.globalAlpha = aD * (0.55 + 0.45 * Math.abs(Math.sin(t / 500)));
+    cx.beginPath(); cx.arc(gx + 26, y + 27, 9, 0, Math.PI * 2); cx.fill();
+    cx.globalAlpha = aD; cx.fillText('EN DIRECT', gx + 46, y + 29);
+  }
+  if (aH > 0){
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    const txt = z(d.getHours()) + ':' + z(d.getMinutes());
+    cx.globalAlpha = aH; cx.font = `bold 32px ${F_TEXTE}`;
+    const lw = cx.measureText(txt).width + 40, gx = poser(lw);
+    cx.fillStyle = 'rgba(8,18,40,0.9)'; cx.beginPath(); cx.roundRect(gx, y, lw, 54, 8); cx.fill();
+    cx.strokeStyle = COUL.or; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = '#fff'; cx.fillText(txt, gx + 20, y + 29);
+  }
+  cx.restore();
+}
 function dessinerLogo(cx, attenuation){
   if (!imgLogo.complete || !imgLogo.naturalWidth) return;
   const t = R.logoTaille, r = t / Math.max(imgLogo.naturalWidth, imgLogo.naturalHeight);
@@ -1380,6 +1611,17 @@ function dessinerHabillage(cx, t, dt){
   if (A.bandeau > 0) dessinerBandeau(cx);
   if (A.defilant > 0) dessinerDefilant(cx, dt);
   if (A.logo > 0) dessinerLogo(cx, 1 - plein);
+  dessinerDirectHorloge(cx, t, 1 - plein);
+}
+
+/* repères de cadrage, seulement sur l'aperçu (jamais enregistrés) */
+function dessinerReperes(cx, w, h){
+  cx.save(); cx.setLineDash([6, 6]); cx.lineWidth = 1;
+  cx.strokeStyle = 'rgba(255,255,255,.45)'; cx.strokeRect(w * .05, h * .05, w * .9, h * .9);       // zone d'action
+  cx.strokeStyle = 'rgba(243,210,122,.6)'; cx.strokeRect(w * .1, h * .1, w * .8, h * .8);          // zone des titres
+  cx.strokeStyle = 'rgba(255,255,255,.18)'; cx.setLineDash([]);
+  [1, 2].forEach(k => { cx.beginPath(); cx.moveTo(w * k / 3, 0); cx.lineTo(w * k / 3, h); cx.moveTo(0, h * k / 3); cx.lineTo(w, h * k / 3); cx.stroke(); });
+  cx.restore();
 }
 
 /* ---------- Paroles : liste des lignes et navigation ---------- */
@@ -1450,19 +1692,58 @@ function image(){
   if (R.habillageApercu){ cxP.save(); cxP.scale(cvP.width / W, cvP.height / H); dessinerHabillage(cxP, t, 0); cxP.restore(); }
 
   // --- ANTENNE (1920×1080) ---
+  if (R.reperes) dessinerReperes(cxP, cvP.width, cvP.height);
   if (trans){
-    const p = borne((t - trans.t0) / trans.duree, 0, 1);
-    dessinerScene(cxA, trans.de, W, H, false);
-    dessinerScene(cxF, trans.vers, W, H, false);
-    cxA.save(); cxA.globalAlpha = p; cxA.drawImage(cvF, 0, 0); cxA.restore();
+    const p = trans.manuel ? trans.p : borne((t - trans.t0) / trans.duree, 0, 1);
+    dessinerTransition(p, trans);
     $('#progFondu').style.width = (p * 100) + '%';
-    if (p >= 1) finirFondu();
+    if (!trans.manuel){ $('#tbar').value = p; if (p >= 1) finirFondu(); }
   } else dessinerScene(cxA, antenne, W, H, false);
   dessinerHabillage(cxA, t, dt);
+  // fondu au noir de toute l'antenne
+  noirA = borne(noirA + (noirCible ? 1 : -1) * dt / Math.max(0.2, R.dureeFondu), 0, 1);
+  if (noirA > 0){ cxA.save(); cxA.globalAlpha = noirA; cxA.fillStyle = '#000'; cxA.fillRect(0, 0, W, H); cxA.restore(); }
+  compterImages(t);
 
   majSonSources(); majVuMetres(); majTemoins(); majChrono();
   $('#compteEcran').textContent = texteCompte(resteCompte());
 }
+/* les différentes transitions, à l'avancement p (0 → 1) */
+const cvD = document.createElement('canvas'); cvD.width = W; cvD.height = H; const cxD = cvD.getContext('2d');
+function dessinerTransition(p, tr){
+  const e = adoucir(p);
+  if (tr.type === 'noir'){
+    dessinerScene(cxA, p < 0.5 ? tr.de : tr.vers, W, H, false);
+    cxA.save(); cxA.globalAlpha = 1 - Math.abs(p - 0.5) * 2; cxA.fillStyle = '#000'; cxA.fillRect(0, 0, W, H); cxA.restore();
+    return;
+  }
+  dessinerScene(cxF, tr.vers, W, H, false);
+  if (tr.type === 'glisser'){
+    dessinerScene(cxD, tr.de, W, H, false);
+    cxA.drawImage(cvD, -e * W, 0); cxA.drawImage(cvF, W - e * W, 0);
+  } else if (tr.type === 'volet'){
+    dessinerScene(cxA, tr.de, W, H, false);
+    const x = e * W;
+    cxA.save(); cxA.beginPath(); cxA.rect(0, 0, x, H); cxA.clip(); cxA.drawImage(cvF, 0, 0); cxA.restore();
+    if (p > 0 && p < 1){ cxA.fillStyle = COUL.or; cxA.fillRect(x - 4, 0, 8, H); }
+  } else if (tr.type === 'zoom'){
+    dessinerScene(cxA, tr.de, W, H, false);
+    const k = 0.6 + 0.4 * e;
+    cxA.save(); cxA.globalAlpha = p; cxA.drawImage(cvF, W * (1 - k) / 2, H * (1 - k) / 2, W * k, H * k); cxA.restore();
+  } else {
+    dessinerScene(cxA, tr.de, W, H, false);
+    cxA.save(); cxA.globalAlpha = p; cxA.drawImage(cvF, 0, 0); cxA.restore();
+  }
+}
+/* images par seconde et horloge de l'en-tête */
+let nbImages = 0, debutCompte = performance.now(), dernierSec = '';
+function compterImages(t){
+  nbImages++;
+  if (t - debutCompte >= 1000){ $('#fps').textContent = Math.round(nbImages * 1000 / (t - debutCompte)) + ' img/s'; nbImages = 0; debutCompte = t; }
+  const d = new Date(), z = n => String(n).padStart(2, '0'), h = z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds());
+  if (h !== dernierSec){ $('#horloge').textContent = h; dernierSec = h; }
+}
+
 (function demarrerBoucle(){
   try {
     // le Worker n'envoie un nouveau « top » que lorsque l'image précédente est finie :
@@ -1516,6 +1797,15 @@ function majChrono(){
 $('#btnRec').onclick = basculerEnregistrement;
 $('#btnRec2').onclick = basculerEnregistrement;
 window.addEventListener('beforeunload', e => { if (enreg){ e.preventDefault(); e.returnValue = ''; } });
+
+/* photo de l'antenne (PNG dans Téléchargements) */
+$('#btnPhoto').onclick = () => cvA.toBlob(b => {
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+  a.download = `KCC-Pika-Pende-Photo_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}m${z(d.getSeconds())}.png`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  toast('Photo de l’antenne enregistrée dans Téléchargements.');
+}, 'image/png');
 
 /* =====================================================================
    10. SORTIES : plein écran et fenêtre antenne
@@ -1622,12 +1912,17 @@ $('#btnAide').onclick = () => $('#aide').showModal();
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); });   // Espace ne relance pas le dernier bouton
 
 document.addEventListener('keydown', e => {
+  if (/^F[1-8]$/.test(e.key) && !e.ctrlKey && !e.altKey){ e.preventDefault(); chargerScene(Number(e.key.slice(1)) - 1); return; }
   if (e.target.closest('input, textarea, select') || e.ctrlKey || e.altKey || e.metaKey) return;
   if ($('#aide').open || couche.style.display === 'block') return;
   const k = e.key;
   if (k === ' '){ e.preventDefault(); coupe(); }
   else if (k === 'Enter'){ e.preventDefault(); fondu(); }
+  else if (/^Digit[1-9]$/.test(e.code) && e.shiftKey){ const s = sources[Number(e.code.slice(5)) - 1]; if (s) coupeDirecte(s.id); }
   else if (/^[1-9]$/.test(k)){ const s = sources[Number(k) - 1]; if (s) mettreEnApercu(s.id); }
+  else if (k === 'n' || k === 'N') basculerNoir();
+  else if (k === 'd' || k === 'D') basculer('direct');
+  else if (k === 'h' || k === 'H') basculer('horloge');
   else if (k === 'ArrowRight' || k === 'PageDown'){ e.preventDefault(); changerLigne(1); }
   else if (k === 'ArrowLeft'  || k === 'PageUp'){ e.preventDefault(); changerLigne(-1); }
   else if (k === 'l' || k === 'L') basculer('logo');
@@ -1642,7 +1937,7 @@ document.addEventListener('keydown', e => {
 lierChamps();
 chargerLogo();
 basculer('logo', R.logoActif);
-rendreGrille(); rendreFondChroma(); rendreLignes(); rendreTout(); majInfos(); majBoutonCompte();
+rendreGrille(); rendreFondChroma(); rendreLignes(); rendreTout(); rendreBus(); rendrePip(); rendreScenes(); majBoutonTrans(); majInfos(); majBoutonCompte();
 if (location.protocol === 'file:' || location.protocol === 'https:' || location.hostname === 'localhost') listerAppareils();
 if (!localStorage.getItem(CLE + '.vu')){ try { localStorage.setItem(CLE + '.vu', '1'); } catch(e){} $('#aide').showModal(); }
 </script>
