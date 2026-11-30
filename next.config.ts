@@ -35,8 +35,8 @@ const entetes = [
 ];
 
 /**
- * Régie vidéo « KCC Pika Pende Studio » (public/studio/index.html) : un seul fichier
- * qui tourne entièrement dans le navigateur. Il lui faut la caméra, le micro, le
+ * Régie vidéo « KCC Pika Pende Studio », version web (dossier public/studio/) : la régie
+ * de l'application PC, adaptée au navigateur (voir public/studio/web.js). Il lui faut la caméra, le micro, le
  * partage d'écran, un Worker « blob: » (rythme des images) et un cadre « srcdoc »
  * pour le prompteur. Rien n'est envoyé au serveur.
  */
@@ -48,7 +48,8 @@ const cspStudio = [
   "img-src 'self' data: blob:",
   "media-src 'self' blob: mediastream:",
   "font-src 'self'",
-  "connect-src 'self'",
+  // connexion au site jesuiskcciste.com (annonce du direct, invité à distance)
+  "connect-src 'self' https://jesuiskcciste.com https://anawpwprqvzxgzcpqqwu.supabase.co wss://anawpwprqvzxgzcpqqwu.supabase.co",
   "frame-src 'self' about:",
   "object-src 'none'",
   "base-uri 'self'",
